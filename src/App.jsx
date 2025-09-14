@@ -4,6 +4,32 @@ import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, si
 import { getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs } from "firebase/firestore";
 import { getAnalytics } from "firebase/analytics";
 
+// ===== ESLFLIX BANNER COMPONENT =====
+const AdBanner = ({ advertiser, link, imgSrc, height = "90" }) => {
+  return (
+    <div className="bg-blue-50 border-t border-blue-200 py-4 mt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="text-sm text-gray-600 mb-2">
+          Advertisement — Helping educators grow
+        </p>
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block"
+        >
+          <img
+            src={imgSrc}
+            alt={`${advertiser} Advertisement`}
+            className="rounded mx-auto"
+            style={{ height: `${height}px`, maxHeight: "100%", width: "auto" }}
+          />
+        </a>
+      </div>
+    </div>
+  );
+};
+
 // ===== FIREBASE CONFIG =====
 const firebaseConfig = {
   apiKey: "AIZaSyAKfIbYpHe7zgX85s24aKP15WyIRJQfhQE",
@@ -182,6 +208,12 @@ const SignupPage = () => {
           Create Account
         </button>
       </form>
+      <AdBanner
+  advertiser="ESLFlix"
+  link="https://www.eslflix.com/"
+  imgSrc="https://www.eslflix.com/lovable-uploads/ea39a58d-4b45-4ece-b183-c93260979871.png"
+  height="120"
+/>
     </div>
   );
 };
@@ -580,6 +612,27 @@ const App = () => {
         return currentUser ? <ProfileDashboard /> : <LoginPage />;
       case "admin":
         return <AdminApprovalPage />;
+      case "companies":
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <h2 className="text-2xl font-bold mb-6">Company Directory</h2>
+      <p className="text-gray-700 mb-8">Find educational service providers and institutions.</p>
+      {/* Simulated company listings */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div className="bg-white p-6 rounded-lg shadow">Company 1</div>
+        <div className="bg-white p-6 rounded-lg shadow">Company 2</div>
+        <div className="bg-white p-6 rounded-lg shadow">Company 3</div>
+      </div>
+
+      {/* ESLFlix Banner */}
+      <AdBanner
+        advertiser="ESLFlix"
+        link="https://www.eslflix.com/"
+        imgSrc="https://www.eslflix.com/lovable-uploads/ea39a58d-4b45-4ece-b183-c93260979871.png"
+        height="90"
+      />
+    </div>
+  );  
       default:
         return (
           <div className="max-w-4xl mx-auto p-6 text-center">
@@ -625,7 +678,13 @@ const App = () => {
         );
     }
   };
-
+{/* ESLFlix Banner on Teacher Search Page */}
+<AdBanner
+  advertiser="ESLFlix"
+  link="https://www.eslflix.com/"
+  imgSrc="https://www.eslflix.com/lovable-uploads/ea39a58d-4b45-4ece-b183-c93260979871.png"
+  height="90"
+/>
   return (
     <AuthProvider>
       <div className="min-h-screen bg-gray-50">
@@ -663,6 +722,12 @@ const App = () => {
                     Log In
                   </button>
                 )}
+               <button
+  onClick={() => setCurrentPage("companies")}
+  className="text-gray-700 hover:text-blue-600"
+>
+  Companies
+</button> 
               </nav>
             </div>
           </div>
